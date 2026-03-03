@@ -113,6 +113,7 @@ __weak int _kill(__unused pid_t pid, __unused int sig) {
     return -1;
 }
 
+#if !McuRdimon_CONFIG_IS_ENABLED
 int __attribute__((weak)) _read(int handle, char *buffer, int length) {
 #if LIB_PICO_STDIO
     if (handle == STDIO_HANDLE_STDIN) {
@@ -121,7 +122,9 @@ int __attribute__((weak)) _read(int handle, char *buffer, int length) {
 #endif
     return -1;
 }
+#endif
 
+#if !McuRdimon_CONFIG_IS_ENABLED
 int __attribute__((weak)) _write(int handle, char *buffer, int length) {
 #if LIB_PICO_STDIO
     if (handle == STDIO_HANDLE_STDOUT || handle == STDIO_HANDLE_STDERR) {
@@ -131,32 +134,36 @@ int __attribute__((weak)) _write(int handle, char *buffer, int length) {
 #endif
     return -1;
 }
+#endif
 
+#if !McuRdimon_CONFIG_IS_ENABLED
 int __attribute__((weak)) _open(__unused const char *fn, __unused int oflag, ...) {
     return -1;
 }
+#endif
 
+#if !McuRdimon_CONFIG_IS_ENABLED
 int __attribute__((weak)) _close(__unused int fd) {
     return -1;
 }
+#endif
 
+#if !McuRdimon_CONFIG_IS_ENABLED
 off_t __attribute__((weak)) _lseek(__unused int fd, __unused off_t pos, __unused int whence) {
     return -1;
 }
+#endif
 
+#if !McuRdimon_CONFIG_IS_ENABLED
 int __attribute__((weak)) _fstat(__unused int fd, __unused struct stat *buf) {
     return -1;
 }
+#endif
 
 int __attribute__((weak)) _isatty(int fd) {
     return fd == STDIO_HANDLE_STDIN || fd == STDIO_HANDLE_STDOUT || fd == STDIO_HANDLE_STDERR;
 }
 
-int __attribute__((weak)) _getentropy (__unused void *buffer, __unused size_t length) {
-    // note we don't hook this up as it isn't clear if/where it is used, and we don't particularly
-    // want to pull in pico_rand. the user can supply their own strong implementation if they need it!
-    return -1;
-}
 // exit is not useful... no desire to pull in __call_exitprocs
 void exit(int status) {
     _exit(status);
